@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing - Timeless Events</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="billing.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Timeless Events</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#about" class="nav-link">About Us</a></li>
+                <li><a href="index.html#services" class="nav-link">Services</a></li>
+                <li><a href="index.html#events" class="nav-link">Events</a></li>
+                <li><a href="index.html#pricing" class="nav-link">Pricing</a></li>
+                <li><a href="billing.html" class="nav-link">Billing</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Billing Section -->
+    <section class="billing-section">
+        <div class="container">
+            <h1 class="billing-title">Complete Your Booking</h1>
+            <p class="billing-subtitle">Just a few more steps to make your dream event a reality</p>
+
+            <div class="billing-container">
+                <!-- Left Column: Billing Form -->
+                <div class="billing-form-container">
+                    <h2 class="form-section-title">Billing Information</h2>
+                    
+                    <form id="billingForm" class="billing-form">
+                        <!-- Personal Details -->
+                        <div class="form-section">
+                            <h3>Personal Details</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name *</label>
+                                    <input type="text" id="firstName" name="firstName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name *</label>
+                                    <input type="text" id="lastName" name="lastName" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="billingEmail">Email Address *</label>
+                                    <input type="email" id="billingEmail" name="billingEmail" required>
+                                    <span class="error-message" id="billingEmailError"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="billingPhone">Mobile Number *</label>
+                                    <input type="tel" id="billingPhone" name="billingPhone" required>
+                                    <span class="error-message" id="billingPhoneError"></span>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <!-- Event Details -->
+                        <div class="form-section">
+                            <h3>Event Details</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="eventDate">Event Date *</label>
+                                    <input type="date" id="eventDate" name="eventDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="guestCount">Expected Guests *</label>
+                                    <input type="number" id="guestCount" name="guestCount" min="50" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="eventNotes">Special Requirements (Optional)</label>
+                                <textarea id="eventNotes" name="eventNotes" rows="4" placeholder="Any specific requirements or preferences..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div class="form-section">
+                            <h3>Payment Method</h3>
+                            <div class="payment-methods">
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="card" checked>
+                                    <span class="payment-label">
+                                        <span class="payment-icon">💳</span>
+                                        Credit/Debit Card
+                                    </span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="upi">
+                                    <span class="payment-label">
+                                        <span class="payment-icon">📱</span>
+                                        UPI
+                                    </span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="netbanking">
+                                    <span class="payment-label">
+                                        <span class="payment-icon">🏦</span>
+                                        Net Banking
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="submit-payment-button">
+                            <span class="button-text">Proceed to Payment</span>
+                            <span class="button-icon">→</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Column: Order Summary -->
+                <div class="order-summary-container">
+                    <div class="order-summary">
+                        <h2>Order Summary</h2>
+                        
+                        <div class="selected-package">
+                            <h3 id="packageName">Essential Package</h3>
+                            <p id="packageDescription">Complete planning for your special day</p>
+                        </div>
+
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>Package Price</span>
+                                <span id="packagePrice">₹3,50,000</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>GST (18%)</span>
+                                <span id="gstAmount">₹63,000</span>
+                            </div>
+                            <div class="summary-row subtotal-row">
+                                <span>Subtotal</span>
+                                <span id="subtotal">₹4,13,000</span>
+                            </div>
+                        </div>
+
+                        <!-- Coupon Section -->
+                        <div class="coupon-section">
+                            <h3>Have a Coupon Code?</h3>
+                            <div class="coupon-input-container">
+                                <input type="text" id="couponCode" placeholder="Enter coupon code" class="coupon-input">
+                                <button type="button" id="applyCouponBtn" class="apply-coupon-btn">Apply</button>
+                            </div>
+                            <div class="coupon-message" id="couponMessage"></div>
+                            <div class="applied-coupon" id="appliedCoupon" style="display: none;">
+                                <span class="coupon-badge">
+                                    <span id="appliedCouponCode"></span>
+                                    <button type="button" class="remove-coupon" id="removeCouponBtn">×</button>
+                                </span>
+                                <span class="coupon-discount" id="couponDiscount">-₹0</span>
+                            </div>
+                        </div>
+
+                        <!-- Total -->
+                        <div class="summary-total">
+                            <div class="total-row">
+                                <span>Total Amount</span>
+                                <span id="totalAmount">₹4,13,000</span>
+                            </div>
+                            <p class="advance-note">* 30% advance payment required at booking</p>
+                            <div class="advance-amount">
+                                <span>Advance Payment</span>
+                                <span id="advanceAmount">₹1,23,900</span>
+                            </div>
+                        </div>
+
+                        <!-- Available Coupons Info -->
+                        <div class="available-coupons">
+                            <h4>Available Offers</h4>
+                            <div class="coupon-item">
+                                <div class="coupon-code-badge">WELCOME10</div>
+                                <p>10% off</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Timeless Events</h4>
+                    <p>Creating unforgettable memories, one celebration at a time.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="index.html#events">Events</a></li>
+                        <li><a href="billing.html">Billing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="https://github.com/Shishir606/Timeless-Events">Instagram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Timeless Events. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="billing.js"></script>
+</body>
+</html>

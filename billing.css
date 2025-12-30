@@ -1,0 +1,575 @@
+/* Billing Page Styles */
+
+.billing-section {
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #fafafa 0%, #f5f1ed 100%);
+    padding: 120px 0 80px;
+}
+
+.billing-title {
+    text-align: center;
+    font-size: 3rem;
+    color: #6b5b50;
+    margin-bottom: 1rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+.billing-subtitle {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 3rem;
+}
+
+.billing-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Billing Form Container */
+.billing-form-container {
+    background: #ffffff;
+    padding: 3rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.form-section-title {
+    font-size: 2rem;
+    color: #6b5b50;
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+.form-section {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #e8dfd6;
+}
+
+.form-section:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.form-section h3 {
+    font-size: 1.3rem;
+    color: #6b5b50;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #4a4a4a;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e8dfd6;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background-color: #ffffff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #8b7355;
+    box-shadow: 0 0 0 3px rgba(139, 115, 85, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* Payment Methods */
+.payment-methods {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.payment-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.payment-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.payment-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    border: 2px solid #e8dfd6;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    background: #fafafa;
+    text-align: center;
+}
+
+.payment-option input[type="radio"]:checked + .payment-label {
+    border-color: #8b7355;
+    background: rgba(139, 115, 85, 0.05);
+}
+
+.payment-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Checkbox */
+.checkbox-container {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    padding-left: 35px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    user-select: none;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 22px;
+    width: 22px;
+    background-color: #ffffff;
+    border: 2px solid #e8dfd6;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.checkbox-container:hover input ~ .checkmark {
+    border-color: #8b7355;
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    background-color: #8b7355;
+    border-color: #8b7355;
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.checkbox-container .checkmark:after {
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.checkbox-label {
+    color: #4a4a4a;
+    line-height: 1.6;
+}
+
+.checkbox-label a {
+    color: #8b7355;
+    text-decoration: none;
+}
+
+.checkbox-label a:hover {
+    text-decoration: underline;
+}
+
+/* Submit Button */
+.submit-payment-button {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #8b7355 0%, #6b5b50 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.submit-payment-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(107, 91, 80, 0.3);
+}
+
+.submit-payment-button .button-icon {
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.submit-payment-button:hover .button-icon {
+    transform: translateX(5px);
+}
+
+/* Order Summary */
+.order-summary-container {
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+}
+
+.order-summary {
+    background: #ffffff;
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.order-summary h2 {
+    font-size: 1.8rem;
+    color: #6b5b50;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+}
+
+.selected-package {
+    background: linear-gradient(135deg, #e8dfd6 0%, #d4c5b9 100%);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+}
+
+.selected-package h3 {
+    font-size: 1.5rem;
+    color: #6b5b50;
+    margin-bottom: 0.5rem;
+}
+
+.selected-package p {
+    color: #7a6a5a;
+    font-size: 0.95rem;
+}
+
+.summary-details {
+    margin-bottom: 2rem;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 0;
+    border-bottom: 1px solid #f0f0f0;
+    color: #555;
+}
+
+.summary-row span:last-child {
+    font-weight: 600;
+    color: #4a4a4a;
+}
+
+.subtotal-row {
+    border-bottom: 2px solid #e8dfd6;
+    font-weight: 600;
+    color: #4a4a4a;
+}
+
+/* Coupon Section */
+.coupon-section {
+    background: #f9f6f3;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+}
+
+.coupon-section h3 {
+    font-size: 1.1rem;
+    color: #6b5b50;
+    margin-bottom: 1rem;
+}
+
+.coupon-input-container {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.coupon-input {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #e8dfd6;
+    border-radius: 8px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    font-family: inherit;
+}
+
+.coupon-input:focus {
+    outline: none;
+    border-color: #8b7355;
+}
+
+.apply-coupon-btn {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #8b7355 0%, #6b5b50 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.apply-coupon-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(107, 91, 80, 0.3);
+}
+
+.coupon-message {
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 5px;
+    display: none;
+}
+
+.coupon-message.success {
+    color: #4a6a4a;
+    background: #c8d8c8;
+    display: block;
+}
+
+.coupon-message.error {
+    color: #8b4a4a;
+    background: #f5d6d6;
+    display: block;
+}
+
+.applied-coupon {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #c8d8c8;
+    border-radius: 8px;
+}
+
+.coupon-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #4a6a4a;
+    font-weight: 600;
+}
+
+.remove-coupon {
+    background: transparent;
+    border: none;
+    color: #4a6a4a;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.remove-coupon:hover {
+    background: rgba(74, 106, 74, 0.1);
+}
+
+.coupon-discount {
+    color: #4a6a4a;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* Total */
+.summary-total {
+    background: linear-gradient(135deg, #e8dfd6 0%, #d4c5b9 100%);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #6b5b50;
+    margin-bottom: 1rem;
+}
+
+.advance-note {
+    font-size: 0.85rem;
+    color: #7a6a5a;
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+.advance-amount {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 2px solid rgba(255, 255, 255, 0.5);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #6b5b50;
+}
+
+/* Available Coupons */
+.available-coupons {
+    background: #f9f6f3;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+}
+
+.available-coupons h4 {
+    font-size: 1rem;
+    color: #6b5b50;
+    margin-bottom: 1rem;
+}
+
+.coupon-item {
+    padding: 1rem 0;
+    border-bottom: 1px solid #e8dfd6;
+}
+
+.coupon-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.coupon-code-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: linear-gradient(135deg, #8b7355 0%, #6b5b50 100%);
+    color: #ffffff;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.coupon-item p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Trust Badges */
+.trust-badges {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e8dfd6;
+}
+
+.badge-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+}
+
+.badge-icon {
+    font-size: 1.5rem;
+}
+
+.badge-item span:last-child {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .billing-container {
+        grid-template-columns: 1fr;
+    }
+
+    .order-summary-container {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .billing-title {
+        font-size: 2rem;
+    }
+
+    .billing-form-container {
+        padding: 2rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .payment-methods {
+        grid-template-columns: 1fr;
+    }
+
+    .trust-badges {
+        grid-template-columns: 1fr;
+    }
+
+    .order-summary {
+        padding: 2rem;
+    }
+}
